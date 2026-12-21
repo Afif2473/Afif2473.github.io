@@ -4,6 +4,11 @@ export const CONFIG = {
   github: 'https://github.com/Afif2473',
   linkedin: 'https://www.linkedin.com/in/afif-iqbal-adam',
 
+  // Hosts without their own /api call the AWS one. The API must allow them (infra/apigw.tf, allow_origins).
+  visitsApi: {
+    'afif2473.github.io': 'https://d2ce95s9evgpmf.cloudfront.net/api/visits',
+  },
+
   projects: {
     arcade: {
       repo: 'https://github.com/Afif2473/arcade-portal',

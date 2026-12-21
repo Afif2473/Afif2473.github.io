@@ -2,6 +2,13 @@
 resource "aws_apigatewayv2_api" "visits" {
   name          = "${var.project}-api"
   protocol_type = "HTTP"
+
+  # The copy of the site on GitHub Pages shows the same counter. Browsers block
+  # calls to another domain unless the API lists that domain here.
+  cors_configuration {
+    allow_origins = ["https://afif2473.github.io"]
+    allow_methods = ["GET", "POST"]
+  }
 }
 
 # Arrow B2: pass the whole request to Lambda and return whatever it returns.
