@@ -2,6 +2,7 @@
 // Each module in ./demos/ exports: meta { title, badge? } and mount(container) => cleanup function.
 
 const loaders = {
+  cloud: () => import('./demos/cloud.js'),
   arcade: () => import('./demos/arcade.js'),
   'book-rental': () => import('./demos/book-rental.js'),
   terraform: () => import('./demos/terraform.js'),

@@ -20,13 +20,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/demos.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/demos.css?v=5">
   <!-- After changing a CSS or JS file, raise its ?v= number so browsers fetch the new one. -->
   <script type="importmap">
   { "imports": {
-    "./js/config.js": "./js/config.js?v=5",
-    "./js/modal.js": "./js/modal.js?v=4",
+    "./js/config.js": "./js/config.js?v=6",
+    "./js/modal.js": "./js/modal.js?v=5",
+    "./js/demos/cloud.js": "./js/demos/cloud.js?v=2",
+    "./js/demos/cloud-source.js": "./js/demos/cloud-source.js?v=1",
     "./js/demos/arcade.js": "./js/demos/arcade.js?v=5",
     "./js/demos/book-rental.js": "./js/demos/book-rental.js?v=4",
     "./js/demos/terraform.js": "./js/demos/terraform.js?v=4",
@@ -36,7 +38,7 @@
     "./js/visits.js": "./js/visits.js?v=5"
   } }
   </script>
-  <script type="module" src="js/main.js?v=4"></script>
+  <script type="module" src="js/main.js?v=5"></script>
 </head>
 
 <body>
@@ -126,7 +128,7 @@
               </svg>56 Jira tickets closed</li>
             <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m12 2 9 5v10l-9 5-9-5V7z" />
-              </svg>3 featured projects</li>
+              </svg>4 featured projects</li>
             <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" />
@@ -214,7 +216,7 @@
               <path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1 0 10z" />
             </svg>
             <h3>Cloud</h3>
-            <p>AWS: EC2, S3, CloudFront, RDS, IAM, Auto Scaling, CloudWatch. Google Cloud Run. LocalStack for local
+            <p>AWS: Lambda, API Gateway, DynamoDB, EC2, S3, CloudFront, RDS, IAM, Auto Scaling, CloudWatch. Google Cloud Run. LocalStack for local
               testing.</p>
           </article>
           <article class="card skill-card reveal">
@@ -285,7 +287,38 @@
           <p class="muted section-head__note">Every project has a demo you can use without leaving this page.</p>
         </div>
 
-        <div class="grid grid--3">
+        <div class="grid grid--2">
+          <article class="card project-card reveal">
+            <div class="project-thumb project-thumb--cloud" aria-hidden="true">
+              <div class="thumb-art"><span>CloudFront</span><span>API Gateway</span><span>Lambda</span><span>DynamoDB</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3>Serverless Portfolio on AWS</h3>
+              <p>This site, running on AWS with a serverless visit counter. Built with Terraform and deployed by GitHub
+                Actions through OIDC, so no AWS keys are stored. Includes least-privilege IAM, error alarms and a
+                budget alert.</p>
+              <ul class="tags">
+                <li>Terraform</li>
+                <li>Lambda</li>
+                <li>API Gateway</li>
+                <li>DynamoDB</li>
+                <li>S3 + CloudFront</li>
+                <li>GitHub Actions</li>
+              </ul>
+              <div class="project-card__actions">
+                <button class="btn btn--primary btn--sm" data-demo="cloud">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 4v16l13-8z" />
+                  </svg>Explore diagram</button>
+                <a class="btn btn--ghost btn--sm" data-link="projects.cloud.liveUrl" href="#" target="_blank"
+                  rel="noopener">View live</a>
+                <a class="btn btn--ghost btn--sm" data-link="projects.cloud.repo" href="#" target="_blank"
+                  rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+
           <article class="card project-card reveal">
             <div class="project-thumb project-thumb--arcade" aria-hidden="true">
               <img src="assets/img/projects/arcade.jpg" alt="">

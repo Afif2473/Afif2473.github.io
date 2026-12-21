@@ -4,7 +4,7 @@
   padding: 0; border: 1px solid var(--border-strong); border-radius: 14px;
   background: var(--bg-alt); color: var(--text);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
-  overflow: hidden;
+  overflow: hidden; scrollbar-color: #475569 transparent;
 }
 .demo-modal[open] { display: flex; flex-direction: column; animation: modal-in .2s ease-out; }
 .demo-modal::backdrop { background: rgba(3, 7, 18, .72); backdrop-filter: blur(3px); }
@@ -84,6 +84,7 @@ code { font-family: var(--mono); font-size: .85em; }
 .tf-label { fill: #f1f5f9; font-size: 12.5px; font-weight: 600; pointer-events: none; }
 .tf-sub { fill: #94a3b8; font-size: 10.5px; pointer-events: none; }
 .tf-image { display: block; width: min(835px, 100%); margin: 0 auto; background: #fff; border-radius: var(--radius); overflow: hidden; }
+.tf-image--wide { width: min(1080px, 100%); }
 .tf-image img { width: 100%; height: auto; }
 .tf-image-hint { text-align: center; }
 .tf-info {

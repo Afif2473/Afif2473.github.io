@@ -10,6 +10,11 @@ export const CONFIG = {
   },
 
   projects: {
+    cloud: {
+      repo: 'https://github.com/Afif2473/Afif2473.github.io',
+      // Set to '' if the AWS copy is shut down: this hides the "View live" button.
+      liveUrl: 'https://d2ce95s9evgpmf.cloudfront.net/',
+    },
     arcade: {
       repo: 'https://github.com/Afif2473/arcade-portal',
       // Must be https: browsers block http pages embedded in an https site.
