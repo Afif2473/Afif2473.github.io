@@ -1,0 +1,109 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets the job ask GitHub for an OIDC token (arrow C3)
+
+# One run per branch at a time, and never cancel one halfway through an apply.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-southeast-2
+  TF_IN_AUTOMATION: "true"
+  TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check JavaScript modules
+        run: for f in js/*.js js/demos/*.js demos/*/*.js; do node --check "$f"; done
+      - name: Syntax-check the Lambda
+        run: python3 -m py_compile backend/visits.py
+      - name: Check that local links and assets exist
+        run: |
+          missing=0
+          for ref in $(grep -oE '(href|src)="[^"#:]+"' index.html | sed -E 's/.*="([^"]+)"/\1/'); do
+            case "$ref" in
+              assets/img/profile.jpg) continue ;;  # optional, falls back to initials
+            esac
+            [ -e "${ref%%\?*}" ] || { echo "Missing: $ref"; missing=1; }
+          done
+          exit $missing
+
+  terraform:
+    needs: check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    outputs:
+      site_bucket: ${{ steps.out.outputs.site_bucket }}
+      distribution_id: ${{ steps.out.outputs.distribution_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # C3: swap GitHub's OIDC token for temporary AWS credentials.
+      # Pull requests get the read-only role, main gets the apply role.
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ github.event_name == 'pull_request' && vars.AWS_PLAN_ROLE_ARN || vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false # plain output, so `terraform output -raw` works below
+
+      - run: terraform init -input=false
+      - run: terraform fmt -check -recursive
+      - run: terraform validate
+      - run: terraform plan -input=false -out=tfplan
+
+      # C6: only on main. Applies exactly the plan above, nothing newer.
+      - if: github.event_name != 'pull_request'
+        run: terraform apply -input=false tfplan
+
+      - id: out
+        if: github.event_name != 'pull_request'
+        run: |
+          echo "site_bucket=$(terraform output -raw site_bucket)" >> "$GITHUB_OUTPUT"
+          echo "distribution_id=$(terraform output -raw distribution_id)" >> "$GITHUB_OUTPUT"
+
+  deploy-site:
+    needs: terraform
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # C4: upload only the files the site needs; --delete removes files deleted from the repo.
+      - name: Upload site to S3
+        run: |
+          aws s3 sync . "s3://${{ needs.terraform.outputs.site_bucket }}" --delete \
+            --exclude "*" \
+            --include "index.html" --include "css/*" --include "js/*" --include "assets/*" --include "demos/*"
+
+      # C5: make the edge locations fetch the new files.
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ needs.terraform.outputs.distribution_id }}" \
+            --paths "/*"
