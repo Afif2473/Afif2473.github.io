@@ -25,6 +25,33 @@ function applyLinks() {
   });
 }
 
+// mailto: does nothing on computers without a mail app, so a click also copies the address and offers Gmail.
+function initEmail() {
+  const { email } = CONFIG;
+  if (!email) return;
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  document.body.append(toast);
+  let timer = null;
+
+  document.querySelectorAll('[data-link="email"]').forEach((el) => el.addEventListener('click', async () => {
+    let copied = true;
+    try { await navigator.clipboard.writeText(email); } catch { copied = false; }
+    const text = document.createElement('span');
+    text.textContent = copied ? `Copied ${email}` : `Email me at ${email}`;
+    const gmail = document.createElement('a');
+    gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+    gmail.target = '_blank';
+    gmail.rel = 'noopener';
+    gmail.textContent = 'Open in Gmail';
+    toast.replaceChildren(text, gmail);
+    toast.classList.add('is-visible');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('is-visible'), 8000);
+  }));
+}
+
 function initNav() {
   const nav = document.querySelector('.nav');
   const toggle = document.querySelector('.nav__toggle');
@@ -75,6 +102,7 @@ function initReveal() {
 }
 
 applyLinks();
+initEmail();
 initNav();
 initReveal();
 initDemoModal();
