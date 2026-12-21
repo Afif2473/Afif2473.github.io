@@ -1,0 +1,8 @@
+# Terraform
+infra/.terraform/
+infra/build/
+infra/tfplan
+*.tfstate
+*.tfstate.*
+docs/cloud-build-guide.md
+*:Zone.Identifier
