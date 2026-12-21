@@ -35,7 +35,7 @@ resource "aws_cloudfront_distribution" "site" {
   default_root_object = "index.html"     # what "/" serves
   price_class         = "PriceClass_200" # edge locations incl. Asia; skips the priciest regions
 
-  # Origin 1: the S3 bucket (arrow A3)
+  # Origin 1: the S3 bucket (arrow A2)
   origin {
     origin_id                = "s3-site"
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
