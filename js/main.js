@@ -1,5 +1,6 @@
 import { CONFIG } from './config.js';
 import { initDemoModal } from './modal.js';
+import { initVisitCounter } from './visits.js';
 
 const get = (path) => path.split('.').reduce((o, k) => (o ? o[k] : undefined), CONFIG);
 
@@ -77,4 +78,5 @@ applyLinks();
 initNav();
 initReveal();
 initDemoModal();
+initVisitCounter();
 document.getElementById('year').textContent = new Date().getFullYear();
