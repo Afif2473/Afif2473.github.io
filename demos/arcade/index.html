@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade Portal (offline demo)</title>
+  <script>
+    // The app's router reads its base path from <base>, and expects a folder URL, not index.html.
+    const dir = location.pathname.replace(/[^/]*$/, '');
+    document.write(`<base href="${dir}">`);
+    history.replaceState(null, '', dir);
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="data.js"></script>
+  <script src="api.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</head>
+
+<body>
+  <div id="app"></div>
+</body>
+
+</html>

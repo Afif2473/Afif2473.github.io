@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOTRIX</title>
+    <script type="module" crossorigin src="./assets/index-CFM3QEjd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5V2DS6s.css">
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="game" aria-label="MOTRIX game area"></canvas>
+    </div>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hidden">
+      <button id="hud-menu" class="chip btn" title="Back to menu (Esc)">← MENU</button>
+      <div class="hud-right">
+        <div class="chip"><small>SCORE</small><strong id="hud-score">⭐ 0</strong></div>
+        <div class="chip" id="hud-time-chip"><small>TIME</small><strong id="hud-time">⏱ 45s</strong></div>
+        <button id="hud-mute" class="chip btn" title="Toggle sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Start screen -->
+    <section id="menu" class="overlay">
+      <div class="card">
+        <div class="kicker" id="menu-tag"></div>
+        <div class="big-icon" id="menu-icon"></div>
+        <h1 id="menu-name"></h1>
+        <p class="desc" id="menu-desc"></p>
+
+        <div class="levels" id="levels" role="group" aria-label="Difficulty"></div>
+
+        <button id="play" class="primary" disabled>Connecting…</button>
+
+        <p class="tip" id="menu-tip"></p>
+        <p class="status" id="menu-status"></p>
+      </div>
+    </section>
+
+    <!-- Result screen -->
+    <section id="end" class="overlay hidden">
+      <div class="card">
+        <div class="kicker">ADVENTURE COMPLETE</div>
+        <h1 id="end-title"></h1>
+        <div class="stars" id="end-stars"></div>
+        <div class="score"><small>YOUR SCORE</small><strong id="end-score">0</strong></div>
+        <div class="details">
+          <div><small>🔥 BEST COMBO</small><b id="end-combo">0</b></div>
+          <div><small>🎯 ACCURACY</small><b id="end-acc">0%</b></div>
+          <div><small>⚡ PER MIN</small><b id="end-pm">0</b></div>
+        </div>
+        <p class="status" id="end-status"></p>
+        <div class="actions">
+          <button id="again" class="primary">↻ PLAY AGAIN</button>
+          <button id="back" class="secondary">⌂ MENU</button>
+        </div>
+      </div>
+    </section>
+
+  </body>
+</html>
